@@ -1,20 +1,28 @@
+
 #include <stdio.h>
 
-void split_double(double d, int *int_part, double *frac_part);
+void split_double(double value, int *integer_part, double *decimal_part);
 
 int main(void)
 {
-    float val;
-    int ipart;
-    double fpart;
-    scanf("%f", &val);
-    split_double(val, &ipart, &fpart);
-    printf("%d,%.4f", ipart, fpart);
+    double input_value;
+    int whole_number = 0;
+    double remaining_part = 0.0;
+
+    if (scanf("%lf", &input_value) != 1)
+    {
+        return 0;
+    }
+
+    split_double(input_value, &whole_number, &remaining_part);
+
+    printf("%d,%.4f", whole_number, remaining_part);
+
     return 0;
 }
 
-void split_double(double d, int *int_part, double *frac_part)
+void split_double(double value, int *integer_part, double *decimal_part)
 {
-    *int_part = d;
-    *frac_part = d;
+    *integer_part = (int)value;
+    *decimal_part = value - (double)(*integer_part);
 }
